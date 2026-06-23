@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, FormEvent, ChangeEvent } from 'react';
+import React, { useState, FormEvent, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '../context/AuthContext';
 import Background from '../components/Background';
 
 interface LoginForm {
@@ -14,12 +16,22 @@ interface FormErrors {
   password?: string;
 }
 
-export default function LoginPage(): JSX.Element {
+export default function LoginPage(): React.ReactElement {
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [showPw, setShowPw] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [toast, setToast] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>('');
+
+  const { login, user } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (user) {
+      router.push('/profile');
+    }
+  }, [user, router]);
 
   const validate = (): FormErrors => {
     const e: FormErrors = {};
@@ -39,6 +51,7 @@ export default function LoginPage(): JSX.Element {
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    setErrorMsg('');
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -52,10 +65,27 @@ export default function LoginPage(): JSX.Element {
       return;
     }
     setLoading(true);
-    await new Promise<void>((r) => setTimeout(r, 1400));
-    setLoading(false);
-    setToast(true);
-    setTimeout(() => setToast(false), 3000);
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.email, password: form.password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Invalid credentials');
+      }
+      setToast(true);
+      setTimeout(async () => {
+        setToast(false);
+        await login(data.token);
+      }, 1000);
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Login failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -90,6 +120,26 @@ export default function LoginPage(): JSX.Element {
           <h1 className="auth-headline">
             Welcome <span>Back</span>
           </h1>
+
+          {errorMsg && (
+            <div 
+              className="field-error" 
+              style={{ 
+                marginBottom: '1.25rem', 
+                fontSize: '0.85rem', 
+                padding: '0.75rem 1rem', 
+                backgroundColor: 'rgba(239, 68, 68, 0.1)', 
+                border: '1px solid rgba(239, 68, 68, 0.25)', 
+                borderRadius: '8px',
+                color: '#ff6b6b',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem'
+              }}
+            >
+              <span>⚠</span> {errorMsg}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} noValidate>
             {/* Email */}

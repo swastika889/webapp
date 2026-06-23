@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, FormEvent, ChangeEvent } from 'react';
+import React, { useState, FormEvent, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '../context/AuthContext';
 import Background from '../components/Background';
 
 interface RegisterForm {
@@ -36,7 +38,7 @@ interface StrengthMeterProps {
   password: string;
 }
 
-function StrengthMeter({ password }: StrengthMeterProps): JSX.Element | null {
+function StrengthMeter({ password }: StrengthMeterProps): React.ReactElement | null {
   const strength = getPasswordStrength(password);
   const labels: Record<StrengthLevel, string> = {
     0: '',
@@ -65,7 +67,7 @@ function StrengthMeter({ password }: StrengthMeterProps): JSX.Element | null {
   );
 }
 
-export default function RegisterPage(): JSX.Element {
+export default function RegisterPage(): React.ReactElement {
   const [form, setForm] = useState<RegisterForm>({
     fullName: '',
     email: '',
@@ -78,6 +80,16 @@ export default function RegisterPage(): JSX.Element {
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [toast, setToast] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>('');
+
+  const { user } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (user) {
+      router.push('/profile');
+    }
+  }, [user, router]);
 
   const validate = (): FormErrors => {
     const e: FormErrors = {};
@@ -107,6 +119,7 @@ export default function RegisterPage(): JSX.Element {
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
     }));
+    setErrorMsg('');
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -120,10 +133,32 @@ export default function RegisterPage(): JSX.Element {
       return;
     }
     setLoading(true);
-    await new Promise<void>((r) => setTimeout(r, 1600));
-    setLoading(false);
-    setToast(true);
-    setTimeout(() => setToast(false), 3000);
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/v1/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName,
+          email: form.email,
+          username: form.email,
+          password: form.password,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Registration failed');
+      }
+      setToast(true);
+      setTimeout(() => {
+        setToast(false);
+        router.push('/login');
+      }, 1600);
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -158,6 +193,26 @@ export default function RegisterPage(): JSX.Element {
           <h1 className="auth-headline">
             Join <span>CineBee</span>
           </h1>
+
+          {errorMsg && (
+            <div 
+              className="field-error" 
+              style={{ 
+                marginBottom: '1.25rem', 
+                fontSize: '0.85rem', 
+                padding: '0.75rem 1rem', 
+                backgroundColor: 'rgba(239, 68, 68, 0.1)', 
+                border: '1px solid rgba(239, 68, 68, 0.25)', 
+                borderRadius: '8px',
+                color: '#ff6b6b',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem'
+              }}
+            >
+              <span>⚠</span> {errorMsg}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} noValidate>
             {/* Full Name */}

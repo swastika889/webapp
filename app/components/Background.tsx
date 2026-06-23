@@ -1,6 +1,6 @@
-'use client';
+import React from 'react';
 
-export default function Background(): JSX.Element {
+export default function Background(): React.ReactElement {
   return (
     <>
       <div className="film-strip" aria-hidden="true" />
