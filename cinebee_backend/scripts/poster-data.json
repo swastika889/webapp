@@ -1,0 +1,13 @@
+[
+  { "title": "Inception", "language": "English", "genre": ["Sci-Fi", "Thriller"], "motif": "space" },
+  { "title": "The Dark Knight", "language": "English", "genre": ["Action", "Crime"], "motif": "city" },
+  { "title": "Interstellar", "language": "English", "genre": ["Sci-Fi", "Drama"], "motif": "space" },
+  { "title": "Oppenheimer", "language": "English", "genre": ["Biography", "Drama"], "motif": "figure" },
+  { "title": "Dangal", "language": "Hindi", "genre": ["Sport", "Drama"], "motif": "duel" },
+  { "title": "3 Idiots", "language": "Hindi", "genre": ["Comedy", "Drama"], "motif": "trio" },
+  { "title": "Gully Boy", "language": "Hindi", "genre": ["Music", "Drama"], "motif": "music" },
+  { "title": "Pathaan", "language": "Hindi", "genre": ["Action", "Thriller"], "motif": "city" },
+  { "title": "Kabaddi", "language": "Nepali", "genre": ["Comedy", "Romance"], "motif": "duel" },
+  { "title": "Loot", "language": "Nepali", "genre": ["Crime", "Thriller"], "motif": "city" },
+  { "title": "Chhakka Panja", "language": "Nepali", "genre": ["Comedy", "Family"], "motif": "family" }
+]
