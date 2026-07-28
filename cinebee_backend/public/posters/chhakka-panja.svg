@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="#280a10"/>
+      <stop offset="100%" stop-color="#4a121a"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="titleBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04050c" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#04050c" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#04050c" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <g><g>
+    <path d="M 270 200 L 340 260 L 320 260 L 320 340 L 220 340 L 220 260 L 200 260 Z" fill="#05070f"/>
+    <circle cx="130" cy="260" r="26" fill="#05070f"/>
+    <rect x="122" y="285" width="16" height="90" fill="#05070f"/>
+    <circle cx="150" cy="230" r="9" fill="#dc3545" opacity="0.7"/>
+    <g transform="translate(80 380) rotate(0) scale(0.5)" opacity="0.9">
+    <circle cx="0" cy="-32" r="15" fill="#05070f"/>
+    <path d="M -35 -10 C -40 0 -45 30 -50 80 L -55 170 L -20 155 L 0 170 L 20 155 L 55 170 L 50 80 C 45 30 40 0 35 -10 C 25 -25 -25 -25 -35 -10 Z" fill="#05070f"/>
+  </g>
+    <g transform="translate(115 385) rotate(0) scale(0.62)" opacity="1">
+    <circle cx="0" cy="-32" r="15" fill="#05070f"/>
+    <path d="M -35 -10 C -40 0 -45 30 -50 80 L -55 170 L -20 155 L 0 170 L 20 155 L 55 170 L 50 80 C 45 30 40 0 35 -10 C 25 -25 -25 -25 -35 -10 Z" fill="#05070f"/>
+  </g>
+    <g transform="translate(155 380) rotate(0) scale(0.45)" opacity="0.85">
+    <circle cx="0" cy="-32" r="15" fill="#05070f"/>
+    <path d="M -35 -10 C -40 0 -45 30 -50 80 L -55 170 L -20 155 L 0 170 L 20 155 L 55 170 L 50 80 C 45 30 40 0 35 -10 C 25 -25 -25 -25 -35 -10 Z" fill="#05070f"/>
+  </g>
+  </g></g>
+  <rect width="400" height="600" fill="url(#vignette)"/>
+  <rect x="0" y="360" width="400" height="240" fill="url(#titleBand)"/>
+  <rect width="400" height="600" filter="url(#grain)"/>
+  <rect x="0" y="0" width="400" height="600" fill="none" stroke="#f0b429" stroke-opacity="0.4" stroke-width="3"/>
+  <circle cx="18" cy="30" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="30" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="78" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="78" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="126" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="126" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="174" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="174" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="222" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="222" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="270" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="270" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="318" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="318" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="366" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="366" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="414" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="414" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="462" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="462" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="510" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="510" r="6" fill="#080a15" opacity="0.55"/><circle cx="18" cy="558" r="6" fill="#080a15" opacity="0.55"/><circle cx="382" cy="558" r="6" fill="#080a15" opacity="0.55"/>
+  <rect x="36" y="40" width="80" height="28" rx="14" fill="#dc3545"/>
+  <text x="76" y="59" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0a0d1f" text-anchor="middle">NE</text>
+  <text text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="44" fill="#ffffff"><tspan x="200" y="470">Chhakka</tspan><tspan x="200" y="518.4">Panja</tspan></text>
+  <text x="200" y="588.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2" fill="#c3ccdb">COMEDY  ·  FAMILY</text>
+  <text x="200" y="580" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4" fill="#f0b429" opacity="0.9">🐝 CINEBEE</text>
+</svg>
